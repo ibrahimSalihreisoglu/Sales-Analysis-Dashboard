@@ -1,6 +1,6 @@
 # Sales Analysis Dashboard
 
-Power BI sales analysis dashboard covering 2022–2023 sales across Turkey. The repository currently contains the source Excel workbooks and a dashboard screenshot; the editable Power BI (.pbix) file is not included.
+Power BI sales analysis dashboard covering 2022–2023 sales across Turkey. The repository contains the source Excel workbooks, a dashboard screenshot and a published interactive report.
 
 ## Dashboard Preview
 
@@ -10,31 +10,23 @@ Power BI sales analysis dashboard covering 2022–2023 sales across Turkey. The 
 
 [Open the interactive Power BI report](https://app.powerbi.com/view?r=eyJrIjoiN2FjODIyMmUtMmRiYi00NjkwLTljYmQtOWVhNWE5Y2VlZmMwIiwidCI6IjQwM2RmZTQxLWU5NmMtNDkwYy05NTZmLWY0NzZjMGI5MDA1OSIsImMiOjl9)
 
-> The published report is available through Power BI. The editable `.pbix` project file and a full rebuild guide are not currently in this repository.
+> The editable `.pbix` project file is not currently included. See [POWERBI_REBUILD_GUIDE.md](POWERBI_REBUILD_GUIDE.md) for the documented rebuild process, model design, DAX templates and validation checklist.
 
 ## Features
 
 - Product-level sales ranking (White Goods, Electronics, Computer Parts)
 - Monthly sales trend analysis
-- Regional sales distribution on interactive Turkey map
+- Regional sales distribution on an interactive Turkey map
 - Category breakdown with proportional comparison
-- Dynamic year & month filtering
+- Dynamic year and month filtering
 
 ## Key Insights
 
-- Electronics leads with ~42% of total sales
+- Electronics leads with approximately 42% of total sales
 - Black Sea region tops regional sales at ₺765M
 - Monthly sales fluctuate between ₺265M–292M
 
-## Reproducibility notes
-
-To make this project fully reproducible, add the editable `.pbix` file, the Power Query steps, DAX measure definitions, relationships/data model screenshot, and refresh instructions. Until then, the published Power BI link and screenshot are the primary ways to inspect the dashboard.
-
-## Tools Used
-
-- Power BI
-- DAX
-- Microsoft Azure Maps
+These are figures shown in the existing report description; recalculate and reconcile them from the source workbooks when refreshing the report.
 
 ## Source files
 
@@ -43,9 +35,23 @@ To make this project fully reproducible, add the editable `.pbix` file, the Powe
 - `kategoriler.xlsx`: product category reference data
 - `bolge_tablosu.xlsx`: regional mapping/reference data
 
-The report describes 10,000 customers and ₺3.4B+ total sales. Recalculate these figures from the source workbooks when refreshing the report; they are not independently validated by this README.
+Run the workbook integrity and schema check locally:
+
+```bash
+python -m pip install pandas openpyxl
+python validate_workbooks.py
+```
+
+The script writes `workbook_validation.json` with sheet names, column names, row counts, missing cells and duplicate-row counts. These checks validate workbook structure, not business totals or the Power BI model.
+
+## Tools
+
+- Power BI
+- DAX
+- Microsoft Azure Maps
+- Python (workbook validation)
 
 ## Author
 
 **İbrahim Salihreisoğlu**
-- [LinkedIn](https://www.linkedin.com/in/ibrahim-salihreiso%C4%9Flu-ab931a260/?isSelfProfile=true)
+- [LinkedIn](https://www.linkedin.com/in/ibrahim-salihreisoglu-ab931a260/)
